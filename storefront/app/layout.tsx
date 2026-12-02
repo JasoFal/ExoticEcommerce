@@ -19,8 +19,14 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
 
   // No data-theme on <html>: it would turn off automatic dark mode
   // (design-plan §3.3).
+  // suppressHydrationWarning: browser extensions inject classes/attributes on
+  // <html> before hydration. It only silences <html>'s own attributes.
   return (
-    <html lang="en" className={`${headingFont.variable} ${bodyFont.variable}`}>
+    <html
+      lang="en"
+      className={`${headingFont.variable} ${bodyFont.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <SiteHeader tree={tree} cartCount={cartCount} />
         <main id="main">{children}</main>
